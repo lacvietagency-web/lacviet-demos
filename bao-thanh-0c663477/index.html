@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bảo Thanh Chuyên Nám · Kế hoạch triển khai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0f4c5c;--deep:#0b2e3a;--soft:#e8f2f4;--line:#d5e0e5;--ink:#1f2a37;--mute:#5b6675;--acc:#e0a100;--bg:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1040px;margin:0 auto;padding:0 18px}
+header{background:var(--deep);color:#fff;padding:36px 0 40px}
+.brand{font-size:13px;font-weight:600;opacity:.8}
+h1{font-size:clamp(28px,6vw,46px);line-height:1.1;margin:10px 0 10px}
+.who{opacity:.85;margin:0 0 16px}
+.lead{max-width:680px;font-size:17px;margin:0 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.main{background:var(--acc);color:#1a1400}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.btn.dark{background:var(--teal);color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.flows{display:grid;gap:14px;margin-top:28px}
+.flow{background:rgba(255,255,255,.07);border-radius:12px;padding:14px}
+.flow b{display:block;font-size:14px;margin-bottom:8px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.steps span{background:rgba(255,255,255,.12);border-radius:8px;padding:6px 10px;font-size:14px}
+.steps i{font-style:normal;opacity:.6}
+.flow.new{background:#11606f}
+section{padding:40px 0;border-bottom:1px solid #eef1f3}
+h2{font-size:clamp(22px,4vw,30px);line-height:1.2;margin:0 0 16px;color:var(--deep)}
+h3{font-size:18px;margin:0 0 8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.prob{background:#f7f9fa;border-radius:10px;padding:12px 14px}
+.prob b{display:block}
+.prob span{color:var(--mute);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px}
+.tag{display:inline-block;background:var(--teal);color:#fff;font-size:13px;font-weight:600;border-radius:20px;padding:2px 10px;margin-bottom:8px}
+.card ul,.notes ul{margin:0;padding-left:18px}
+.card li,.notes li{margin-bottom:6px}
+.free{color:var(--mute);font-size:14px}
+.tl{display:grid;gap:10px}
+.tl div{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start}
+.tl b{background:var(--soft);color:var(--teal);border-radius:8px;padding:6px 10px;text-align:center}
+.notes{background:#fff8e6;border-radius:12px;padding:16px 16px 10px}
+form{display:grid;gap:22px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:16px;margin:0}
+legend{font-weight:700;color:var(--deep);padding:0 6px;font-size:17px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+label{display:grid;gap:4px;font-size:15px;font-weight:500}
+input,select,textarea{font:inherit;font-size:16px;border:1px solid #c4d0d6;border-radius:8px;padding:10px 12px;background:#fff;color:var(--ink);width:100%;min-height:44px}
+textarea{min-height:96px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500}
+.chk input{width:22px;min-height:22px;height:22px;flex:none}
+.radios{display:grid;gap:8px}
+.sub{font-weight:700;color:var(--teal);margin:4px 0 8px}
+.item{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px;display:grid;gap:10px}
+.item:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.del{justify-self:start;background:none;border:0;color:#b42318;font:inherit;font-size:14px;cursor:pointer;min-height:44px;padding:0}
+.add{margin-top:12px;background:var(--soft);color:var(--teal)}
+.send{background:var(--deep);color:#fff;border-radius:12px;padding:18px;display:grid;gap:12px}
+.send p{margin:0}
+#saved,#done{font-size:14px;opacity:.85}
+#out{display:none;min-height:180px;font-size:14px}
+footer{padding:26px 0 40px;color:var(--mute);font-size:14px}
+@media(min-width:860px){.flows{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="w">
+    <div class="brand">Lạc Việt Media</div>
+    <h1>Kế hoạch tự động hoá chăm sóc khách qua Zalo</h1>
+    <p class="who">Bảo Thanh Chuyên Nám · 310 Đ. Lê Lợi và 125 Nguyễn Du, Sầm Sơn · 14/12/2026</p>
+    <p class="lead">Giữ nguyên cách chị đang làm: mỗi khách một nhóm Zalo. Bên em bỏ phần làm tay và phần phải nhớ, chia 3 bước trong khoảng 4 tuần. Chị đọc kế hoạch rồi điền phần thông tin cuối trang để bên em bắt đầu.</p>
+    <div class="btns">
+      <a class="btn main" href="#dien">Điền thông tin</a>
+      <a class="btn ghost" href="bao-cao-bao-thanh.pdf">Tải báo cáo PDF</a>
+    </div>
+    <div class="flows">
+      <div class="flow">
+        <b>Hiện tại: làm tay từng khách</b>
+        <div class="steps"><span>Xin số Zalo</span><i>›</i><span>Tìm số, kết bạn</span><i>›</i><span>Chờ đồng ý</span><i>›</i><span>Tạo nhóm chị + acc phụ + khách</span><i>›</i><span>Nhớ để hỏi thăm, nhắc lịch</span></div>
+      </div>
+      <div class="flow new">
+        <b>Sau tối ưu: lễ tân chỉ nhắn tên + SĐT</b>
+        <div class="steps"><span>Trợ lý tự kết bạn</span><i>›</i><span>Tự tạo nhóm đúng tên chuẩn</span><i>›</i><span>Tự chào, gửi định vị, xác nhận lịch</span><i>›</i><span>Tự hỏi thăm, nhắc tái khám</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="w">
+    <h2>Chỗ đang mất thời gian và mất khách</h2>
+    <div class="grid2">
+      <div class="prob"><b>Thêm khách mới bằng tay</b><span>Lúc đông dễ bỏ qua, khách chưa đồng ý kết bạn thì không ai theo dõi lại.</span></div>
+      <div class="prob"><b>Tên nhóm mỗi người một kiểu</b><span>Vài trăm nhóm thì khó tìm khách, khó biết khách ở cơ sở nào.</span></div>
+      <div class="prob"><b>Tin khách rải rác nhiều nhóm</b><span>Tin bị trôi, trả lời chậm, nhất là buổi tối và lúc đang làm cho khách.</span></div>
+      <div class="prob"><b>Hỏi thăm, nhắc tái khám dựa vào trí nhớ</b><span>Trị nám cần nhiều buổi, sót một lần nhắc là dễ mất khách giữa liệu trình.</span></div>
+      <div class="prob"><b>Acc phụ do nhân viên cầm</b><span>Nhân viên nghỉ hoặc đổi người thì việc chăm sóc bị gián đoạn.</span></div>
+      <div class="prob"><b>Ảnh da chỉ nằm trong Zalo</b><span>Ảnh cũ có thể không mở lại được, khó so sánh trước và sau.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2>3 bước, làm dần</h2>
+    <p>Bước 2 và 3 là hệ thống bên em đang chạy thực tế mỗi ngày tại một phòng khám da liễu khác, cùng mô hình mỗi khách một nhóm Zalo.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">Bước 1</span>
+        <h3>Chuẩn hoá quy trình</h3>
+        <p class="free">Làm ngay, không tốn chi phí</p>
+        <ul>
+          <li>Mỗi cơ sở 1 tài khoản Zalo phụ đứng tên spa.</li>
+          <li>Mã QR của tài khoản phụ đặt ở quầy, khách tự quét kết bạn.</li>
+          <li>Tên nhóm thống nhất: BT-cơ sở-tên khách-dịch vụ-SĐT.</li>
+          <li>Tin mẫu sẵn: lời chào, định vị, lời dặn, nhắc lịch.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Bước 2</span>
+        <h3>Trợ lý tự động trên tài khoản phụ</h3>
+        <ul>
+          <li>Lễ tân nhắn tên + dịch vụ + SĐT, trợ lý tự kết bạn và tạo nhóm.</li>
+          <li>Khách chưa đồng ý sau 24 giờ thì báo nhân viên gọi.</li>
+          <li>Tự hỏi thăm sau buổi làm, nhắc tái khám theo mốc từng dịch vụ.</li>
+          <li>Xếp giờ theo khung còn chỗ, khung đủ người thì hỏi chị.</li>
+          <li>Gửi giãn cách để tài khoản không bị Zalo chặn.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Bước 3</span>
+        <h3>Trợ lý trả lời, nhóm Báo Khách, kho ảnh</h3>
+        <ul>
+          <li>Trả lời câu thường gặp theo đúng giọng nhắn của spa.</li>
+          <li>Câu chuyên môn thì không tự trả lời, chuyển ngay vào nhóm Báo Khách cho chị.</li>
+          <li>Ảnh da tự lưu Google Drive theo từng khách, từng buổi.</li>
+          <li>20h mỗi tối: khách hẹn ngày mai, khách huỷ hoặc đổi lịch.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2>Lộ trình</h2>
+    <div class="tl">
+      <div><b>Tuần 1</b><span>Làm Bước 1 cho cả 2 cơ sở, nhận thông tin chị điền bên dưới.</span></div>
+      <div><b>Tuần 2</b><span>Chạy thử Bước 2 ở 1 cơ sở. Chị duyệt toàn bộ nội dung tin tự động trước khi gửi khách.</span></div>
+      <div><b>Tuần 3 - 4</b><span>Bật Bước 3, mở rộng sang cơ sở còn lại.</span></div>
+    </div>
+    <h2 style="margin-top:32px">Lưu ý</h2>
+    <div class="notes">
+      <ul>
+        <li>Trợ lý chạy trên tài khoản Zalo phụ, không phải công cụ chính thức của Zalo, nên luôn gửi chậm, giãn cách, không gửi quảng cáo hàng loạt và không dùng tài khoản chính của chị.</li>
+        <li>Khi cần gửi tin số lượng lớn (khuyến mãi, chúc mừng hàng loạt) nên dùng thêm Zalo OA, tài khoản doanh nghiệp chính thức, tin tính phí theo lượt.</li>
+        <li>Mọi nội dung tin tự động chị duyệt trước. Chị tắt trợ lý ở từng nhóm khách được bất cứ lúc nào.</li>
+        <li>Dữ liệu khách lưu riêng cho spa, không dùng cho bên khác.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="dien">
+  <div class="w">
+    <h2>Thông tin chị cung cấp</h2>
+    <p>Chị điền được phần nào thì điền phần đó. Trang tự lưu nháp trên máy chị, lần sau mở lại vẫn còn.</p>
+    <form id="f" autocomplete="on">
+      <fieldset>
+        <legend>Liên hệ</legend>
+        <div class="row">
+          <label>Họ tên<input name="ten"></label>
+          <label>Số điện thoại / Zalo<input name="sdt" inputmode="tel"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Cơ sở</legend>
+        <div id="coso"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Hiện trạng</legend>
+        <div class="row">
+          <label>Khách mới mỗi ngày (khoảng)<input name="khachmoi" inputmode="numeric"></label>
+          <label>Số nhóm khách hiện có (khoảng)<input name="sonhom" inputmode="numeric"></label>
+          <label>Đổi tên nhóm cũ theo chuẩn mới
+            <select name="doiten"><option></option><option>Có</option><option>Không</option><option>Để bên em tư vấn</option></select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Dịch vụ</legend>
+        <div id="dv"></div>
+        <button type="button" class="btn add" data-add="dv">Thêm dịch vụ</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Nhân viên</legend>
+        <div id="nv"></div>
+        <button type="button" class="btn add" data-add="nv">Thêm nhân viên</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Giọng nhắn với khách</legend>
+        <div style="display:grid;gap:12px">
+          <label>Lời chào khách mới<textarea name="loichao"></textarea></label>
+          <label>Câu khách hay hỏi và cách chị trả lời<textarea name="hayhoi"></textarea></label>
+          <label class="chk"><input type="checkbox" name="guichat">Tôi sẽ gửi 20 - 50 đoạn tin nhắn thật với khách qua Zalo</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Triển khai</legend>
+        <div class="radios">
+          <label class="chk"><input type="radio" name="buoc" value="Bước 1">Bước 1</label>
+          <label class="chk"><input type="radio" name="buoc" value="Bước 1 + 2">Bước 1 + 2</label>
+          <label class="chk"><input type="radio" name="buoc" value="Cả 3 bước">Cả 3 bước</label>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <label>Ngày muốn bắt đầu<input type="date" name="batdau"></label>
+        </div>
+        <label style="margin-top:12px">Ghi chú thêm<textarea name="ghichu"></textarea></label>
+      </fieldset>
+
+      <div class="send">
+        <p><b>Gửi cho bên em:</b> bấm nút dưới, rồi dán vào khung chat Zalo với Lạc Việt Media. Ảnh bảng giá, tin nhắn mẫu chị gửi kèm trong Zalo luôn.</p>
+        <div class="btns"><button type="submit" class="btn main">Sao chép câu trả lời</button></div>
+        <p id="done" role="status"></p>
+        <p id="saved"></p>
+        <textarea id="out" readonly aria-label="Câu trả lời"></textarea>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer><div class="w">Lạc Việt Media · <a href="https://lacvietmedia.com">lacvietmedia.com</a></div></footer>
+
+<script>
+{
+const K = "bt-form-v1";
+const f = document.getElementById("f");
+const COSO = ["310 Đ. Lê Lợi, Sầm Sơn", "125 Nguyễn Du, Sầm Sơn"];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const F = {
+  coso: [["diachi", "Địa chỉ"], ["gio", "Giờ mở cửa"], ["maxthuong", "Khách tối đa / khung giờ (ngày thường)"], ["maxcuoituan", "Khách tối đa / khung giờ (cuối tuần)"], ["acc", "Tài khoản Zalo phụ", ["", "Đã có", "Chưa có"]], ["accsdt", "SĐT tài khoản phụ"], ["acccam", "Người đang cầm tài khoản phụ"]],
+  dv: [["ten", "Dịch vụ"], ["gia", "Giá"], ["sobuoi", "Số buổi liệu trình"], ["taikham", "Tái khám sau (ngày)"], ["loidan", "Lời dặn sau buổi", "area"]],
+  nv: [["ten", "Họ tên"], ["coso", "Cơ sở"], ["viec", "Việc phụ trách"], ["baokhach", "Nhận báo khách", "chk"]],
+};
+const state = { coso: COSO.map((d) => ({ diachi: d })), dv: [{}, {}], nv: [{}, {}] };
+
+const field = (list, i, [k, label, t], v) => {
+  const n = `${list}.${i}.${k}`;
+  if (t === "chk") return `<label class="chk"><input type="checkbox" name="${n}"${v ? " checked" : ""}>${label}</label>`;
+  if (t === "area") return `<label>${label}<textarea name="${n}">${esc(v)}</textarea></label>`;
+  if (Array.isArray(t)) return `<label>${label}<select name="${n}">${t.map((o) => `<option${o === v ? " selected" : ""}>${o}</option>`).join("")}</select></label>`;
+  return `<label>${label}<input name="${n}" value="${esc(v)}"></label>`;
+};
+const render = (list) => {
+  const title = { coso: "Cơ sở", dv: "Dịch vụ", nv: "Nhân viên" }[list];
+  document.getElementById(list).innerHTML = state[list].map((r, i) => `<div class="item"><div class="sub">${title} ${i + 1}</div><div class="row">${F[list].map((d) => field(list, i, d, r[d[0]])).join("")}</div>${list !== "coso" && state[list].length > 1 ? `<button type="button" class="del" data-del="${list}.${i}">Xoá dòng này</button>` : ""}</div>`).join("");
+};
+const read = () => {
+  for (const list of ["coso", "dv", "nv"]) state[list] = state[list].map((_, i) => Object.fromEntries(F[list].map(([k, , t]) => { const el = f.elements[`${list}.${i}.${k}`]; return [k, t === "chk" ? el.checked : el.value]; })));
+  const o = {};
+  for (const el of f.elements) if (el.name && !el.name.includes(".")) o[el.name] = el.type === "checkbox" ? el.checked : el.type === "radio" ? (el.checked ? el.value : o[el.name] || "") : el.value;
+  return o;
+};
+const save = () => {
+  const o = read();
+  try { localStorage.setItem(K, JSON.stringify({ o, state, at: Date.now() })); document.getElementById("saved").textContent = "Đã lưu nháp lúc " + new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }); } catch (e) {}
+};
+const load = () => {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(K) || "null"); } catch (e) {}
+  if (d && d.state) Object.assign(state, d.state);
+  ["coso", "dv", "nv"].forEach(render);
+  if (d && d.o) for (const [k, v] of Object.entries(d.o)) {
+    const el = f.elements[k];
+    if (!el) continue;
+    if (el instanceof RadioNodeList) { for (const r of el) r.checked = r.value === v; }
+    else if (el.type === "checkbox") el.checked = !!v;
+    else el.value = v;
+  }
+};
+const text = () => {
+  const o = read(), L = ["THÔNG TIN BẢO THANH CHUYÊN NÁM GỬI LẠC VIỆT MEDIA"];
+  const sec = (title, pairs) => {
+    const rows = pairs.filter(([, v]) => v !== "" && v !== false && v != null).map(([l, v]) => `${l}: ${v === true ? "Có" : v}`);
+    if (rows.length) L.push("", `[${title}]`, ...rows);
+  };
+  const rowsOf = (list, title) => state[list].forEach((r, i) => sec(`${title} ${i + 1}`, F[list].map(([k, label]) => [label, r[k]])));
+  sec("Liên hệ", [["Họ tên", o.ten], ["SĐT/Zalo", o.sdt]]);
+  rowsOf("coso", "Cơ sở");
+  sec("Hiện trạng", [["Khách mới mỗi ngày", o.khachmoi], ["Số nhóm khách hiện có", o.sonhom], ["Đổi tên nhóm cũ", o.doiten]]);
+  rowsOf("dv", "Dịch vụ");
+  rowsOf("nv", "Nhân viên");
+  sec("Giọng nhắn", [["Lời chào khách mới", o.loichao], ["Câu hay hỏi", o.hayhoi], ["Sẽ gửi tin nhắn mẫu qua Zalo", o.guichat]]);
+  sec("Triển khai", [["Chọn", o.buoc], ["Ngày bắt đầu", o.batdau], ["Ghi chú", o.ghichu]]);
+  return L.join("\n");
+};
+
+load();
+f.addEventListener("input", save);
+f.addEventListener("change", save);
+f.addEventListener("click", (e) => {
+  const a = e.target.closest("[data-add]"), d = e.target.closest("[data-del]");
+  if (!a && !d) return;
+  read();
+  if (a) { state[a.dataset.add].push({}); render(a.dataset.add); }
+  else { const [list, i] = d.dataset.del.split("."); state[list].splice(+i, 1); render(list); }
+  save();
+});
+f.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  save();
+  const t = text(), out = document.getElementById("out"), done = document.getElementById("done");
+  out.value = t;
+  try { await navigator.clipboard.writeText(t); done.textContent = "Đã sao chép. Chị mở Zalo, dán vào khung chat với Lạc Việt Media rồi gửi là xong."; out.style.display = "none"; }
+  catch (err) { out.style.display = "block"; out.focus(); out.select(); done.textContent = "Máy chưa cho sao chép tự động. Chị giữ vào ô dưới, chọn Sao chép rồi dán vào Zalo gửi bên em."; }
+});
+}
+</script>
+</body>
+</html>
